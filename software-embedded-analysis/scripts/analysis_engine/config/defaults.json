@@ -1,0 +1,40 @@
+{
+  "exclude_dirs": [".git", ".hg", ".svn", "__pycache__", "node_modules", ".venv", ".idea", "build", "dist", "target"],
+  "languages": {
+    ".c": "C", ".h": "C 或 C++ 头文件", ".cc": "C++", ".cpp": "C++",
+    ".cxx": "C++", ".hpp": "C++", ".py": "Python", ".java": "Java",
+    ".go": "Go", ".rs": "Rust", ".cs": "C#", ".js": "JavaScript",
+    ".jsx": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript",
+    ".sh": "Shell", ".ps1": "PowerShell", ".s": "Assembly",
+    ".dts": "Device Tree", ".dtsi": "Device Tree", ".ld": "Linker script"
+  },
+  "build_files": ["cmakelists.txt", "makefile", "compile_commands.json", "pyproject.toml", "setup.py", "setup.cfg", "package.json", "cargo.toml", "go.mod", "pom.xml", "build.gradle", "platformio.ini", "kconfig", "west.yml"],
+  "entry_names": ["main.c", "main.cpp", "main.cc", "main.py", "__main__.py", "main.go", "main.rs", "main.java", "program.cs", "app.py", "app.js", "index.js", "index.ts"],
+  "modes": {
+    "read": "定位职责、入口、接口和关键代码片段",
+    "analyze": "识别边界、依赖和运行路径，寻找反证",
+    "trace": "逐段定位起点、终点和可核验的中间路径",
+    "review": "对照约束和异常路径，记录问题、影响和验证办法"
+  },
+  "levels": {
+    "L1": "文件职责、输入与输出",
+    "L2": "函数或类的契约、调用和分支",
+    "L3": "模块边界、接口和依赖",
+    "L4": "子系统交互、运行路径及外部依赖",
+    "L5": "系统边界、主要子系统及端到端行为"
+  },
+  "project_types": ["general", "embedded-linux", "rtos", "mcu", "bootloader", "system", "mixed", "unknown"],
+  "deliverables": {
+    "project-report": "项目分析报告",
+    "architecture": "软件架构文档",
+    "module-analysis": "模块分析文档",
+    "function-analysis": "函数分析文档",
+    "flow-analysis": "流程分析文档",
+    "hardware-linkage": "软硬件关联文档",
+    "requirements-matrix": "需求追踪矩阵",
+    "issue-report": "问题分析报告",
+    "code-review": "代码审查报告",
+    "knowledge-base": "技术知识库"
+  },
+  "v1_deliverables": ["project-report", "architecture"]
+}

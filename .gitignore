@@ -1,0 +1,24 @@
+# 本地分析运行目录
+/.analysis-runs/
+
+# 本地虚拟环境
+.venv/
+/venv/
+
+# Python 字节码和工具缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 测试覆盖率
+.coverage
+.coverage.*
+htmlcov/
+
+# 操作系统生成的文件
+.DS_Store
+Thumbs.db
+Desktop.ini
