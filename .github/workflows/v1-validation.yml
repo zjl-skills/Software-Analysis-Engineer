@@ -56,7 +56,27 @@ jobs:
           python -m pip list
           python -B tests/check_structure.py --documents "$DOCUMENT_MODE"
       - name: Run unit and integration tests
+        if: runner.os != 'Windows'
         run: python -B -X utf8 -m unittest discover -s tests -v
+      - name: Run unit and integration tests with Windows loopback SMB
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $shareName = 'analysis-fixture-' + [guid]::NewGuid().ToString('N') + '$'
+          $fixtureRoot = Join-Path $env:RUNNER_TEMP $shareName
+          $projectRoot = Join-Path $fixtureRoot 'project'
+          New-Item -ItemType Directory -Path $projectRoot -Force | Out-Null
+          Set-Content -LiteralPath (Join-Path $projectRoot 'source.txt') -Value 'unc fixture' -NoNewline -Encoding utf8NoBOM
+          $account = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+          New-SmbShare -Name $shareName -Path $fixtureRoot -ReadAccess $account -Temporary -ErrorAction Stop | Out-Null
+          try {
+            $env:SOFTWARE_ANALYSIS_TEST_UNC_ROOT = '\\localhost\' + $shareName + '\project'
+            python -B -X utf8 -m unittest discover -s tests -v
+            $testExit = $LASTEXITCODE
+          } finally {
+            Remove-SmbShare -Name $shareName -Force -ErrorAction Stop
+          }
+          exit $testExit
       - name: Run standalone Skill acceptance
         run: python -B -X utf8 tests/acceptance/run_wsgiref.py
       - name: Check Git diff

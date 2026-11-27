@@ -177,6 +177,8 @@ class SafeDirectory:
             opened = os.fstat(descriptor)
             if not stat.S_ISREG(opened.st_mode) or signature(opened) != signature(initial):
                 raise AnalysisError(f"读取期间资料发生变化：{path}")
+            if self.descriptor is None:
+                self.verify_binding()
             data = stream.read(opened.st_size + 1)
             current = self.stat(name)
             if (len(data) != opened.st_size or is_link(current) or signature(opened) != signature(current)
@@ -219,15 +221,21 @@ def directory_handle(path, parent=None, allow_metadata_only=False):
             directory.verify_entry()
             yield directory
             return
+        if attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            _winfile.close_handle(handle)
+            raise AnalysisError(f"路径包含链接或重解析点：{path}")
+        if not attributes & stat.FILE_ATTRIBUTE_DIRECTORY:
+            _winfile.close_handle(handle)
+            raise AnalysisError(f"路径须为目录：{path}")
+        descriptor = _winfile.as_read_descriptor(handle)
         try:
-            if attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-                raise AnalysisError(f"路径包含链接或重解析点：{path}")
-            if not attributes & stat.FILE_ATTRIBUTE_DIRECTORY:
-                raise AnalysisError(f"路径须为目录：{path}")
+            opened = os.fstat(descriptor)
+            if not stat.S_ISDIR(opened.st_mode) or identity(opened) != directory.identity:
+                raise AnalysisError(f"目录在操作期间发生变化：{path}")
             directory.verify_entry()
             yield directory
         finally:
-            _winfile.close_handle(handle)
+            os.close(descriptor)
         return
 
     if os.open not in os.supports_dir_fd or os.scandir not in os.supports_fd or not hasattr(os, "O_NOFOLLOW"):
