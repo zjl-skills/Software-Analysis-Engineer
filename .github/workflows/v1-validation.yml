@@ -1,0 +1,71 @@
+name: V1 regression
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }} / ${{ matrix.documents }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ["3.10", "3.11", "3.12"]
+        documents: [minimal, complete]
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Create isolated test environment
+        run: |
+          python -m venv .venv
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            cygpath -w "$PWD/.venv/Scripts" >> "$GITHUB_PATH"
+          else
+            echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Install Skill validation dependency
+        run: python -m pip install "PyYAML>=6,<7"
+      - name: Install document parsing dependencies
+        if: ${{ matrix.documents == 'complete' }}
+        run: python -m pip install -r software-embedded-analysis/requirements-documents.txt
+      - name: Check environment, Skill structure, and Python syntax
+        env:
+          DOCUMENT_MODE: ${{ matrix.documents }}
+        run: |
+          python --version
+          python -m pip list
+          python -B tests/check_structure.py --documents "$DOCUMENT_MODE"
+      - name: Run unit and integration tests
+        run: python -B -X utf8 -m unittest discover -s tests -v
+      - name: Run standalone Skill acceptance
+        run: python -B -X utf8 tests/acceptance/run_wsgiref.py
+      - name: Check Git diff
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$BASE_COMMIT" ]] && git cat-file -e "$BASE_COMMIT^{commit}" 2>/dev/null; then
+            git diff --check "$BASE_COMMIT" HEAD
+          else
+            git show --format= --check HEAD
+          fi
+          git diff --check

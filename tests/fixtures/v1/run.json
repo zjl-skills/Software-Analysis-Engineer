@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "root": "__FIXTURE__/legacy-project",
+  "inventory": {
+    "files": [
+      "src/main.c"
+    ],
+    "directories": [
+      "src"
+    ],
+    "warnings": [],
+    "languages": {
+      "C": 1
+    },
+    "build_files": [],
+    "entry_candidates": [
+      "src/main.c"
+    ],
+    "suggested_type": "general",
+    "type_signals": {},
+    "excluded_directory_names": [
+      ".git",
+      ".hg",
+      ".svn",
+      "__pycache__",
+      "node_modules",
+      ".venv",
+      ".idea",
+      "build",
+      "dist",
+      "target"
+    ]
+  },
+  "gate": {
+    "status": "confirmed",
+    "decisions": [
+      {
+        "id": "D001",
+        "status": "confirmed",
+        "plan": {
+          "goal": "理解项目启动",
+          "scope": [
+            "src"
+          ],
+          "project_type": "general",
+          "modes": [
+            "read",
+            "analyze"
+          ],
+          "level": "L3",
+          "deliverables": [
+            "architecture"
+          ],
+          "custom_deliverables": {},
+          "resolution": null,
+          "route": {
+            "mode_actions": {
+              "read": "定位职责、入口、接口和关键代码片段",
+              "analyze": "识别边界、依赖和运行路径，寻找反证"
+            },
+            "level_focus": "模块边界、接口和依赖"
+          }
+        }
+      }
+    ],
+    "hold_reason": null
+  },
+  "observations": {
+    "E000001": {
+      "path": "src/main.c",
+      "sha256": "04854f7a224566aad519cc0193ab4d4e75416d63ddc0ee084cae0832f9e4714b",
+      "has_more": false,
+      "notes": [],
+      "segments": [
+        {
+          "locator": "line:1",
+          "text": "int main(void) {"
+        },
+        {
+          "locator": "line:2",
+          "text": "    return init();"
+        },
+        {
+          "locator": "line:3",
+          "text": "}"
+        }
+      ],
+      "id": "E000001",
+      "decision": "D001",
+      "start": 1,
+      "end": 20,
+      "encoding": null
+    }
+  },
+  "observation_chars": 1153,
+  "publications": {
+    "D001": {
+      "decision": "D001",
+      "folder": "__FIXTURE__/legacy-run/reports-D001",
+      "files": [
+        "__FIXTURE__/legacy-run/reports-D001/report-architecture.md"
+      ],
+      "verified_sources": [
+        "src/main.c"
+      ]
+    }
+  },
+  "audit": [
+    {
+      "sequence": 1,
+      "time": "2026-11-26T13:58:37.224073+00:00",
+      "operation": "scan",
+      "status": "completed",
+      "detail": {
+        "root": "__FIXTURE__/legacy-project",
+        "files": 1,
+        "directories": 1,
+        "warnings": 0
+      }
+    },
+    {
+      "sequence": 2,
+      "time": "2026-11-26T13:58:37.437159+00:00",
+      "operation": "propose",
+      "status": "started",
+      "detail": {
+        "plan": "__FIXTURE__/plan.json"
+      }
+    },
+    {
+      "sequence": 3,
+      "time": "2026-11-26T13:58:37.441303+00:00",
+      "operation": "propose",
+      "status": "completed",
+      "detail": {
+        "id": "D001"
+      }
+    },
+    {
+      "sequence": 4,
+      "time": "2026-11-26T13:58:37.673025+00:00",
+      "operation": "confirm",
+      "status": "started",
+      "detail": {
+        "decision": "D001"
+      }
+    },
+    {
+      "sequence": 5,
+      "time": "2026-11-26T13:58:37.676420+00:00",
+      "operation": "confirm",
+      "status": "completed",
+      "detail": {
+        "id": "D001"
+      }
+    },
+    {
+      "sequence": 6,
+      "time": "2026-11-26T13:58:37.890445+00:00",
+      "operation": "read",
+      "status": "started",
+      "detail": {
+        "path": "src/main.c",
+        "start": 1,
+        "end": 20,
+        "encoding": null
+      }
+    },
+    {
+      "sequence": 7,
+      "time": "2026-11-26T13:58:37.896739+00:00",
+      "operation": "read",
+      "status": "completed",
+      "detail": {
+        "id": "E000001",
+        "decision": "D001",
+        "sha256": "04854f7a224566aad519cc0193ab4d4e75416d63ddc0ee084cae0832f9e4714b"
+      }
+    },
+    {
+      "sequence": 8,
+      "time": "2026-11-26T13:58:38.111649+00:00",
+      "operation": "report",
+      "status": "started",
+      "detail": {
+        "findings": "__FIXTURE__/findings.json"
+      }
+    },
+    {
+      "sequence": 9,
+      "time": "2026-11-26T13:58:38.124780+00:00",
+      "operation": "report",
+      "status": "completed",
+      "detail": {
+        "decision": "D001",
+        "files": [
+          "__FIXTURE__/legacy-run/reports-D001/report-architecture.md"
+        ],
+        "verified_sources": [
+          "src/main.c"
+        ]
+      }
+    }
+  ]
+}

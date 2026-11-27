@@ -5,11 +5,17 @@
     ".cxx": "C++", ".hpp": "C++", ".py": "Python", ".java": "Java",
     ".go": "Go", ".rs": "Rust", ".cs": "C#", ".js": "JavaScript",
     ".jsx": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript",
-    ".sh": "Shell", ".ps1": "PowerShell", ".s": "Assembly",
-    ".dts": "Device Tree", ".dtsi": "Device Tree", ".ld": "Linker script"
+    ".sh": "Shell", ".ps1": "PowerShell", ".s": "Assembly", ".asm": "Assembly",
+    ".dts": "Device Tree", ".dtsi": "Device Tree", ".ld": "Linker script", ".lds": "Linker script",
+    ".icf": "Linker script", ".sct": "Linker script", ".ldscript": "Linker script"
   },
-  "build_files": ["cmakelists.txt", "makefile", "compile_commands.json", "pyproject.toml", "setup.py", "setup.cfg", "package.json", "cargo.toml", "go.mod", "pom.xml", "build.gradle", "platformio.ini", "kconfig", "west.yml"],
-  "entry_names": ["main.c", "main.cpp", "main.cc", "main.py", "__main__.py", "main.go", "main.rs", "main.java", "program.cs", "app.py", "app.js", "index.js", "index.ts"],
+  "build_files": ["cmakelists.txt", "cmakepresets.json", "makefile", "gnumakefile", "compile_commands.json", "meson.build", "configure.ac", "pyproject.toml", "setup.py", "setup.cfg", "package.json", "cargo.toml", "go.mod", "pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle.kts", "platformio.ini", "kconfig", "kbuild", "west.yml", "prj.conf", "sdkconfig.defaults", "defconfig", "build.bazel", "workspace.bazel", "module.bazel"],
+  "build_patterns": ["makefile.*", "kconfig.*", "*_defconfig", "*.sln", "*.vcxproj", "*.csproj", "*.uvproj", "*.uvprojx", "*.ewp", "*.pro"],
+  "entry_names": ["main.c", "main.cpp", "main.cc", "main.cxx", "main.py", "__main__.py", "main.go", "main.rs", "main.java", "program.cs", "app.py", "app.js", "main.ts", "main.tsx", "index.js", "index.ts", "index.tsx"],
+  "linker_patterns": ["*.ld", "*.lds", "*.icf", "*.sct", "*.ldscript", "link.x", "linker.x", "memory.x"],
+  "startup_patterns": ["startup*", "crt0.*", "reset_handler.*", "vector_table.*"],
+  "rtos_signals": ["freertosconfig.h", "freertos.h", "zephyr.dts", "tx_api.h", "rtthread.h"],
+  "boot_directories": ["bootloader", "u-boot", "uboot", "mcuboot", "bootrom"],
   "modes": {
     "read": "定位职责、入口、接口和关键代码片段",
     "analyze": "识别边界、依赖和运行路径，寻找反证",

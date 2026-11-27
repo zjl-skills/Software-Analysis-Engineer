@@ -40,7 +40,7 @@ def pdf_sample():
     return bytes(data)
 
 
-class V1CLI(unittest.TestCase):
+class CLIHarness:
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -116,6 +116,8 @@ class V1CLI(unittest.TestCase):
         return {path.relative_to(self.root): hashlib.sha256(path.read_bytes()).hexdigest()
                 for path in self.root.rglob("*") if path.is_file()}
 
+
+class V1CLI(CLIHarness, unittest.TestCase):
     def test_full_readonly_lifecycle_and_metadata(self):
         before = self.fingerprints()
         scanned = self.scan()
@@ -284,17 +286,18 @@ class V1CLI(unittest.TestCase):
     def test_scan_and_read_recheck_reparse_path(self):
         sys.path.insert(0, str(CLI.parent))
         self.addCleanup(sys.path.remove, str(CLI.parent))
-        from analysis_engine import project
+        from analysis_engine import filesystem, project
 
-        real_is_link = project.is_link
+        real_is_link = filesystem.is_link
         source = self.root / "src"
-        original = project.signature(source.lstat())
+        original = filesystem.identity(source.lstat())
 
         def mark_directory(info):
-            return project.signature(info) == original or real_is_link(info)
+            return filesystem.identity(info) == original or real_is_link(info)
 
         # 跨平台模拟已有目录换为重解析点，分别检查扫描和读路径。
-        with patch.object(project, "is_link", side_effect=mark_directory):
+        with (patch.object(project, "is_link", side_effect=mark_directory),
+              patch.object(filesystem, "is_link", side_effect=mark_directory)):
             scanned = project.inventory(self.root)
             self.assertNotIn("src/main.c", scanned["files"])
             self.assertIn("src", " ".join(scanned["warnings"]))
@@ -329,13 +332,8 @@ class V1CLI(unittest.TestCase):
 
     @unittest.skipUnless(importlib.util.find_spec("openpyxl"), "当前解释器缺少 openpyxl")
     def test_xlsx_sheets_and_formula(self):
-        import openpyxl
-        workbook = openpyxl.Workbook()
-        workbook.active.title = "测试结果"
-        workbook.active.append(["REQ-1", "=2+2"])
-        workbook.create_sheet("第二表").append(["REQ-2"])
-        workbook.save(self.root / "docs/test.xlsx")
-        workbook.close()
+        sample = Path(__file__).parent / "fixtures/documents/sheets-and-formula.xlsx"
+        self.write("docs/test.xlsx", sample.read_bytes())
         self.scan()
         self.confirm()
         result = self.read("docs/test.xlsx")
