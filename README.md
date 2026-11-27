@@ -1,6 +1,8 @@
 # Software & Embedded Software Analysis Engineer
 
-面向现有软件和嵌入式工程的只读分析 Skill，用于接手项目、定位代码入口、梳理模块职责和核对设计依据。V1.1 需要 Python 3.10 或更新版本，支持阅读、分析、追踪和审查四种模式，分析级别从 L1 文件职责到 L5 端到端行为。可生成项目分析、软件架构和自定义 Markdown 报告，事实和推断附有源文件定位和摘录。
+面向现有软件和嵌入式工程的只读分析 Skill，用于接手项目、定位代码入口、梳理模块职责和核对设计依据。V1.1.1 需要 Python 3.10 或更新版本，支持阅读、分析、追踪和审查四种模式，分析级别从 L1 文件职责到 L5 端到端行为。可生成项目分析、软件架构和自定义 Markdown 报告，事实和推断附有源文件定位和摘录。
+
+V1.1.1 支持 Windows 8.3 短路径及常规和扩展 UNC 路径，保留句柄身份和重解析点校验。Windows、Linux 和 macOS 的 Python 3.10–3.12 验收矩阵共 18 组，全部通过。 [V1.1.1 验收报告](docs/acceptance/v1.1.1-report.md) · [验收 CI](https://github.com/zjl-skills/Software-Analysis-Engineer/actions/runs/45931680814)
 
 ## 在 Codex 中使用
 

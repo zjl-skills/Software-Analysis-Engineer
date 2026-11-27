@@ -1,9 +1,10 @@
 # 变更记录
 
-## V1.1.1 · Windows 兼容性修复
+## V1.1.1 · 2026-11-27
 
 - 兼容真实 Windows 8.3 短路径，保留最终路径、重解析点及文件身份核验，并在读取字节前复核目录绑定。
 - 增加 Windows 长路径、短别名、大小写、UNC、目录及文件替换、句柄身份、重解析点和只读访问的回归覆盖。 [验收报告](docs/acceptance/v1.1.1-report.md)
+- Windows、Linux 和 macOS 的 18 组 CI 全部通过，六组 Windows 作业均验证了环回 SMB 读取和真实联接替换。 [验收 CI](https://github.com/zjl-skills/Software-Analysis-Engineer/actions/runs/45931680814)
 
 ## V1.1 · 工程加固，待阶段验收
 
