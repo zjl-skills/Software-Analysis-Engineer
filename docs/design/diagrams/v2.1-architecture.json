@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "V2.1 代码结构与符号分析引擎",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1394,
+      785
+    ],
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "components": [
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "V1 CLI 与 Decision Gate",
+      "sublabel": "安全读取 · 授权决定",
+      "pos": [
+        38,
+        130
+      ],
+      "size": [
+        230,
+        82
+      ]
+    },
+    {
+      "id": "profile",
+      "type": "backend",
+      "label": "Compilation Profile",
+      "sublabel": "目标与变体 · D2 配置级重建",
+      "pos": [
+        322,
+        130
+      ],
+      "size": [
+        210,
+        82
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "security",
+      "label": "隔离工作进程",
+      "sublabel": "G1 平台放行 · 只读快照",
+      "pos": [
+        598,
+        130
+      ],
+      "size": [
+        210,
+        82
+      ]
+    },
+    {
+      "id": "adapter",
+      "type": "backend",
+      "label": "Parser Adapter",
+      "sublabel": "Clang 语义 · Tree-sitter 回退",
+      "pos": [
+        874,
+        130
+      ],
+      "size": [
+        210,
+        82
+      ]
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Symbol Index / Result Store",
+      "sublabel": "C1 版本化 JSON · 分片与收据",
+      "pos": [
+        1151,
+        130
+      ],
+      "size": [
+        220,
+        82
+      ]
+    },
+    {
+      "id": "analyzers",
+      "type": "backend",
+      "label": "依赖与调用分析",
+      "sublabel": "同配置 · F1 有界静态分析",
+      "pos": [
+        1151,
+        350
+      ],
+      "size": [
+        220,
+        82
+      ]
+    },
+    {
+      "id": "evidence",
+      "type": "backend",
+      "label": "Evidence Integration",
+      "sublabel": "四类结论 · 原件与配置复核",
+      "pos": [
+        874,
+        350
+      ],
+      "size": [
+        210,
+        82
+      ]
+    },
+    {
+      "id": "report",
+      "type": "backend",
+      "label": "V1 兼容报告",
+      "sublabel": "E 编号 · 审计 · V2.1 扩展",
+      "pos": [
+        598,
+        350
+      ],
+      "size": [
+        210,
+        82
+      ]
+    },
+    {
+      "id": "runtime",
+      "type": "external",
+      "label": "授权运行证据",
+      "sublabel": "环境 · 版本 · 日志或追踪",
+      "pos": [
+        874,
+        570
+      ],
+      "size": [
+        210,
+        82
+      ]
+    },
+    {
+      "id": "graph",
+      "type": "frontend",
+      "label": "Visualization",
+      "sublabel": "Mermaid · 裁剪 · 四类文字图例",
+      "pos": [
+        1151,
+        570
+      ],
+      "size": [
+        220,
+        82
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "gate",
+      "to": "profile",
+      "label": "确认范围",
+      "variant": "emphasis"
+    },
+    {
+      "from": "profile",
+      "to": "worker",
+      "label": "重建请求",
+      "variant": "emphasis"
+    },
+    {
+      "from": "worker",
+      "to": "adapter",
+      "label": "受控执行",
+      "variant": "emphasis"
+    },
+    {
+      "from": "adapter",
+      "to": "index",
+      "label": "校验后发布",
+      "variant": "emphasis"
+    },
+    {
+      "from": "index",
+      "to": "analyzers",
+      "label": "同配置查询",
+      "labelDy": 65,
+      "variant": "emphasis"
+    },
+    {
+      "from": "analyzers",
+      "to": "evidence",
+      "label": "静态依据"
+    },
+    {
+      "from": "evidence",
+      "to": "report",
+      "label": "分类与引用"
+    },
+    {
+      "from": "runtime",
+      "to": "evidence",
+      "label": "核验来源",
+      "labelDy": -35
+    },
+    {
+      "from": "analyzers",
+      "to": "graph",
+      "label": "候选及来源",
+      "labelDy": 65
+    },
+    {
+      "from": "evidence",
+      "to": "graph",
+      "label": "验证状态",
+      "variant": "dashed"
+    }
+  ]
+}
