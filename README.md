@@ -4,6 +4,10 @@
 
 V1.1.1 支持 Windows 8.3 短路径及常规和扩展 UNC 路径，保留句柄身份和重解析点校验。Windows、Linux 和 macOS 的 Python 3.10–3.12 验收矩阵共 18 组，全部通过。 [V1.1.1 验收报告](docs/acceptance/v1.1.1-report.md) · [验收 CI](https://github.com/zjl-skills/Software-Analysis-Engineer/actions/runs/45931680814)
 
+## V2.1-A 开发预览
+
+`v2.1.0-a.1` 交付结构分析的数据契约和内部接口。它包含严格 Schema、稳定 ID、不可变结果与独立证据和结论版本、完整性收据、只读查询，以及解析器和工作进程接口。命令行仍使用 V1.1.1。实际解析器、平台隔离、依赖分析和报告集成由后续阶段交付。 [架构设计](docs/design/v2.1-a-architecture.md) · [验收计划](docs/acceptance/v2.1-plan.md)
+
 ## 在 Codex 中使用
 
 将整个 `software-embedded-analysis/` 目录复制到用户的 `~/.agents/skills/`。仅在某个 Git 仓库中使用时，可复制到该仓库根目录的 `.agents/skills/`。 [Skill 入口](software-embedded-analysis/SKILL.md) · [Codex 加载路径](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
@@ -50,6 +54,7 @@ $analysisPython = '.\.venv\Scripts\python.exe'
 
 ~~~powershell
 python -B -X utf8 -m unittest discover -s tests -v
+python -B -X utf8 -m unittest discover -s tests -p 'test_v21*.py' -v
 python -B -X utf8 tests/acceptance/run_wsgiref.py
 ~~~
 
